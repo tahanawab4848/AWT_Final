@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { DoorOpen, ArrowLeft } from "lucide-react";
+export default function RoomNotFound() { return <section className="shell page-section"><div className="empty-state large-empty"><DoorOpen size={48}/><span className="eyebrow">404 · ROOM NOT FOUND</span><h1>This study room doesn’t exist.</h1><p>It may have been removed, or the link may be incorrect.</p><Link href="/resources" className="btn btn-primary"><ArrowLeft size={17}/> Browse study rooms</Link></div></section>; }

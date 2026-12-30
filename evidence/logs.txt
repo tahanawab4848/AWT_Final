@@ -1,0 +1,4 @@
+{"level":30,"time":1798652431019,"pid":4396,"hostname":"Taha","correlationId":"exam-FA23-BCS-112","method":"GET","path":"/api/health","msg":"request started"}
+{"level":30,"time":1798652431023,"pid":4396,"hostname":"Taha","correlationId":"exam-FA23-BCS-112","method":"GET","path":"/api/health","status":200,"durationMs":4,"msg":"request completed"}
+{"level":30,"time":1798652431026,"pid":4396,"hostname":"Taha","correlationId":"exam-FA23-BCS-112","method":"GET","path":"/api/health","msg":"request started"}
+{"level":30,"time":1798652431027,"pid":4396,"hostname":"Taha","correlationId":"exam-FA23-BCS-112","method":"GET","path":"/api/health","status":503,"durationMs":1,"msg":"request completed"}

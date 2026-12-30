@@ -1,0 +1,13 @@
+> campus-study-room-booking@1.0.0 test
+> jest --runInBand
+
+PASS tests/dashboard-optimistic.test.tsx
+PASS tests/booking-form.test.tsx
+PASS tests/room-card.test.tsx
+PASS tests/health.test.tsx
+
+Test Suites: 4 passed, 4 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        5.261 s
+Ran all test suites.

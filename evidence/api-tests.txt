@@ -1,0 +1,15 @@
+> campus-study-room-booking@1.0.0 test:api
+> node --test local-api/api.test.cjs
+
+✔ public resources are searchable and paginated; unknown resource is 404 (14.7537ms)
+✔ credentials return token and lowercase role; private endpoint forbids unauthenticated requests (377.4833ms)
+✔ booking creation validates, rejects overlapping slots and allows adjacent times (19.372ms)
+✔ staff status changes are forward-only and require staff permissions (8.2575ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1050.7068

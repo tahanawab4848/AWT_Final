@@ -1,0 +1,3 @@
+"use client";
+import { AlertCircle, RefreshCw } from "lucide-react";
+export default function ErrorPage({ reset }: { error: Error; reset: () => void }) { return <section className="shell page-section"><div className="empty-state large-empty"><AlertCircle size={40}/><h1>Something went wrong.</h1><p>The booking service may be temporarily unavailable.</p><button onClick={reset} className="btn btn-primary"><RefreshCw size={17}/> Try again</button></div></section>; }

@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: booking, POSTGRES_PASSWORD: booking, POSTGRES_DB: booking }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U booking"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, retries: 10 }
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports: ["15672:15672"]   # management UI (guest/guest)
+    healthcheck: { test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"], interval: 10s, retries: 10 }
+  app:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    ports: ["3000:3000"]
+    environment:
+      DATABASE_URL: postgres://booking:booking@postgres:5432/booking
+      REDIS_URL: redis://redis:6379
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+volumes: { pgdata: {} }

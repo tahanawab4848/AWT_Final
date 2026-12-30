@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound() { return <section className="shell page-section"><div className="empty-state large-empty"><span className="eyebrow">404 · PAGE NOT FOUND</span><h1>We couldn't find that page.</h1><p>Head back to the home page to continue.</p><Link href="/" className="btn btn-primary">Back to home</Link></div></section>; }

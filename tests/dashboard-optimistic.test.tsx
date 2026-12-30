@@ -1,0 +1,31 @@
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Dashboard } from "@/components/dashboard";
+const room={roomId:"room-1",roomName:"SR-101",location:"Library",capacity:4,facilities:[],status:"AVAILABLE"};
+const meta={page:1,limit:100,total:0,totalPages:0};
+const originalFetch=global.fetch;
+afterEach(()=>{global.fetch=originalFetch;});
+test("a pending booking appears immediately and is removed when API returns 409",async()=>{
+ let resolvePost:(value:unknown)=>void=()=>{};
+ const result=(body:unknown,status=200)=>({ok:status<400,status,json:async()=>body});
+ global.fetch=jest.fn((input,init)=>{
+   if(init?.method==="POST")return new Promise(resolve=>{resolvePost=resolve;});
+   if(String(input).includes("resources"))return Promise.resolve(result({data:[room],meta:{...meta,total:1,totalPages:1}}));
+   return Promise.resolve(result({data:[],meta}));
+ }) as unknown as typeof fetch;
+ const client=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});
+ render(<QueryClientProvider client={client}><Dashboard name="Demo Student" initialRoomId="room-1"/></QueryClientProvider>);
+ await screen.findByText("No bookings yet");
+ await screen.findByLabelText("Study room");
+ const future=new Date(Date.now()+86400000*5).toISOString().slice(0,10);
+ fireEvent.change(screen.getByLabelText("Date",{exact:true}),{target:{value:future}});
+ fireEvent.change(screen.getByLabelText("Start time"),{target:{value:"10:00"}});
+ fireEvent.change(screen.getByLabelText("End time"),{target:{value:"11:00"}});
+ fireEvent.click(screen.getByRole("button",{name:"Create booking"}));
+ await screen.findByText("Saving…");
+ expect(screen.getByRole("heading",{name:"SR-101"})).toBeVisible();
+ resolvePost(result({message:"Time slot overlaps another booking."},409));
+ await waitFor(()=>expect(screen.getByRole("alert")).toHaveTextContent("Time slot overlaps another booking."));
+ await screen.findByText("No bookings yet");
+ expect(screen.queryByRole("heading",{name:"SR-101"})).not.toBeInTheDocument();
+});
