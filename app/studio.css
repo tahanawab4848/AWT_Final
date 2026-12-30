@@ -114,3 +114,5 @@ body{font-family:"Segoe UI",Arial,sans-serif}
 .session-length{font-size:13px;color:var(--forest)}
 .bookings-panel .filter-btn{padding:7px 12px;font-size:13px}
 @media(min-width:721px) and (max-width:950px){.nav-links a{padding:8px;font-size:13px}.account>span:last-child{display:none}.nav{gap:12px}.brand{font-size:23px}}
+
+.preview-note{background:#f5edd9;color:#70501e;padding:12px 16px;border-radius:12px;margin:12px 0 20px;font-size:14px}

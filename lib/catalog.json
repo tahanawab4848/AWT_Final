@@ -1,0 +1,90 @@
+[
+  {
+    "roomId": "00000000-0000-4000-8000-000000000001",
+    "roomName": "SR-101",
+    "location": "Library, Floor 1",
+    "capacity": 4,
+    "facilities": [
+      "whiteboard",
+      "power outlets"
+    ],
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "00000000-0000-4000-8000-000000000002",
+    "roomName": "SR-102",
+    "location": "Library, Floor 1",
+    "capacity": 6,
+    "facilities": [
+      "projector",
+      "whiteboard"
+    ],
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "00000000-0000-4000-8000-000000000003",
+    "roomName": "SR-201",
+    "location": "Library, Floor 2",
+    "capacity": 8,
+    "facilities": [
+      "projector",
+      "video conferencing"
+    ],
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "00000000-0000-4000-8000-000000000004",
+    "roomName": "SR-202",
+    "location": "Library, Floor 2",
+    "capacity": 4,
+    "facilities": [
+      "whiteboard",
+      "power outlets"
+    ],
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "00000000-0000-4000-8000-000000000005",
+    "roomName": "SR-301",
+    "location": "Library, Floor 3",
+    "capacity": 10,
+    "facilities": [
+      "projector",
+      "conference table"
+    ],
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "00000000-0000-4000-8000-000000000006",
+    "roomName": "SR-302",
+    "location": "Library, Floor 3",
+    "capacity": 2,
+    "facilities": [
+      "power outlets",
+      "quiet study"
+    ],
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "00000000-0000-4000-8000-000000000007",
+    "roomName": "SR-401",
+    "location": "Learning Commons",
+    "capacity": 6,
+    "facilities": [
+      "monitor",
+      "whiteboard"
+    ],
+    "status": "AVAILABLE"
+  },
+  {
+    "roomId": "00000000-0000-4000-8000-000000000008",
+    "roomName": "SR-402",
+    "location": "Learning Commons",
+    "capacity": 4,
+    "facilities": [
+      "whiteboard",
+      "power outlets"
+    ],
+    "status": "MAINTENANCE"
+  }
+]

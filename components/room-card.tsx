@@ -8,11 +8,11 @@ export function roomPhoto(room: Room) {
   return room.roomName.endsWith("1") ? "quiet" : "reading";
 }
 
-export function RoomCard({room}: {room:Room}) {
+export function RoomCard({room,preview}: {room:Room; preview?:boolean}) {
   const open = room.status === "AVAILABLE";
   return <article className="room-card">
     <div className={"room-photo "+roomPhoto(room)}>
-      <span className={"status "+(open?"status-good":"status-warn")}><span className="status-dot"/>{open?"Available":"Maintenance"}</span>
+      <span className={"status "+(preview?"status-neutral":open?"status-good":"status-warn")}><span className="status-dot"/>{preview?"Preview":open?"Available":"Maintenance"}</span>
     </div>
     <div className="room-title"><h3>{room.roomName}</h3><span><Users size={16}/> {room.capacity} people</span></div>
     <p className="room-location"><MapPin size={15}/>{room.location}</p>

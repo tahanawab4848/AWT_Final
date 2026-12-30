@@ -17,9 +17,10 @@ export function FeaturedRooms() {
   });
   return <>
     <div className="filter-row">{categories.map(c=><button key={c} className={"filter-btn "+(category===c?"selected":"")} aria-pressed={category===c} onClick={()=>choose(c)}>{c}</button>)}</div>
+    {query.data?.preview && <div className="preview-note">Sample rooms only. Live availability is offline. <button className="inline-link" disabled={query.isFetching} onClick={()=>query.refetch()}>{query.isFetching?"Checking...":"Retry"}</button></div>}
     {query.isPending ? <div className="rooms-grid" role="status" aria-label="Loading study rooms">{[1,2,3].map(n=><div className="placeholder-room" key={n}/>)}</div>
     : query.isError ? <div role="alert" className="notice error">Room listings are unavailable. <button className="inline-link" onClick={()=>query.refetch()}>Try again</button></div>
-    : matches.length ? <div className="rooms-grid">{matches.slice(0,3).map(room=><RoomCard key={room.roomId} room={room}/>)}</div>
+    : matches.length ? <div className="rooms-grid">{matches.slice(0,3).map(room=><RoomCard preview={query.data?.preview} key={room.roomId} room={room}/>)}</div>
     : <div className="empty-state">No matching rooms. <button className="inline-link" onClick={()=>choose(categories[0])}>Show all rooms</button></div>}
   </>;
 }

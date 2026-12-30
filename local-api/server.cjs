@@ -22,9 +22,7 @@ function tokenUser(req, secret, role) {
  if(role&&user.role!==role) fail(403,"You do not have permission to perform this operation.");
  return user;
 }
-const catalog = [
- ["SR-101","Library, Floor 1",4,["whiteboard","power outlets"],"AVAILABLE"],["SR-102","Library, Floor 1",6,["projector","whiteboard"],"AVAILABLE"],["SR-201","Library, Floor 2",8,["projector","video conferencing"],"AVAILABLE"],["SR-202","Library, Floor 2",4,["whiteboard","power outlets"],"AVAILABLE"],["SR-301","Library, Floor 3",10,["projector","conference table"],"AVAILABLE"],["SR-302","Library, Floor 3",2,["power outlets","quiet study"],"AVAILABLE"],["SR-401","Learning Commons",6,["monitor","whiteboard"],"AVAILABLE"],["SR-402","Learning Commons",4,["whiteboard","power outlets"],"MAINTENANCE"]
-];
+const catalog = require('../lib/catalog.json');
 function init(filename) {
  if(filename!==":memory:")fs.mkdirSync(path.dirname(filename),{recursive:true});
  const db=new DatabaseSync(filename); db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;");
@@ -32,7 +30,7 @@ function init(filename) {
  const insertUser=db.prepare("INSERT OR IGNORE INTO users VALUES (?,?,?,?,?)");
  for(const [id,username,name,role] of [["student-1","student1","Demo Student","student"],["staff-1","staff1","Library Staff","staff"]])if(!db.prepare("SELECT 1 FROM users WHERE username=?").get(username))insertUser.run(id,username,name,passwordHash("pass1234"),role);
  const insertRoom=db.prepare("INSERT OR IGNORE INTO rooms VALUES (?,?,?,?,?,?)");
- catalog.forEach((r,i)=>insertRoom.run("00000000-0000-4000-8000-"+String(i+1).padStart(12,"0"),r[0],r[1],r[2],JSON.stringify(r[3]),r[4]));
+ catalog.forEach(r=>insertRoom.run(r.roomId,r.roomName,r.location,r.capacity,JSON.stringify(r.facilities),r.status));
  return db;
 }
 const formatRoom = r => ({...r,facilities:JSON.parse(r.facilities)});

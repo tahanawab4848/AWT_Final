@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/init-db.cjs --if-configured && next build",
     "start": "next start",
     "api": "node local-api/server.cjs",
     "test": "jest --runInBand",
     "test:api": "node --test local-api/api.test.cjs",
     "test:e2e": "playwright test",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:init": "node scripts/init-db.cjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.12",
@@ -19,7 +20,15 @@
     "next-auth": "^4.24.11",
     "pino": "^9.14.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "amqplib": "^0.10.4",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.12.0",
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.1",
