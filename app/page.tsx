@@ -1,14 +1,33 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CheckCircle2, Search, Users, Clock3, Sparkles, MapPin, BookOpen } from "lucide-react";
+import { ArrowUpRight, MapPin, Search, ArrowRight } from "lucide-react";
+import { FeaturedRooms } from "@/components/featured-rooms";
+
 export const dynamic = "force-static";
-const steps = [{ icon: Search, title: "Find your space", detail: "Browse campus rooms by location, facilities and capacity." }, { icon: CalendarDays, title: "Choose a time", detail: "Pick a start and end time that fits your study schedule." }, { icon: CheckCircle2, title: "Get booked", detail: "Track the booking request and its approval in your dashboard." }];
+
 export default function Home() {
-  return <div><section className="hero"><div className="shell hero-grid"><div className="hero-copy"><span className="eyebrow"><span className="pulse-dot"/> COMSATS UNIVERSITY ISLAMABAD</span>
-    <h1>Your space.<br/>Your <em>focus.</em></h1><p>Find the right study room, reserve a time that works for you, and make the most of your campus day.</p><div className="hero-actions"><Link href="/resources" className="btn btn-primary btn-lg">Explore study rooms <ArrowRight size={21}/></Link><Link href="/dashboard" className="btn btn-secondary btn-lg">My bookings</Link></div><div className="hero-note"><CheckCircle2 size={17}/> Campus-exclusive access <span className="dot-separator"/> No overlapping reservations</div>
-  </div><div className="hero-visual" aria-label="Illustration of a campus room reservation"><div className="visual-top"><span><BookOpen size={20}/> Nookademia</span><span className="visual-tag"><span className="pulse-dot"/> Booking system</span></div>
-    <div className="visual-room"><div className="visual-room-art"><div className="window-light"/><div className="shelf s1"/><div className="shelf s2"/><div className="plant"/><div className="table-art"/><div className="chair-art chair-1"/><div className="chair-art chair-2"/><div className="chair-art chair-3"/><div className="chair-art chair-4"/><div className="whiteboard-art"><span/><span/><span/></div></div><div className="visual-room-info"><div><span className="micro">STUDY ROOM</span><h3>Find a quiet corner.</h3><p><MapPin size={14}/> Campus library</p></div><span className="status status-good"><span className="status-dot"/> Open</span></div></div>
-    <div className="visual-slot"><div className="slot-icon"><CalendarDays size={24}/></div><div><span className="micro">YOUR SCHEDULE</span><b>Plan your next study session</b><small>Choose a room and a time slot</small></div><ArrowRight size={20}/></div><div className="visual-footer"><span><Users size={16}/> Group-friendly spaces</span><span><Clock3 size={16}/> Flexible slots</span></div></div></div></section>
-    <section className="shell steps-section"><div className="section-intro"><span className="eyebrow">SIMPLE BY DESIGN</span><h2>Make time for what matters.</h2><p>From finding a room to booking it, everything is in one place.</p></div><div className="steps-grid">{steps.map(({icon:Icon,title,detail}) => <div className="step-card" key={title}><div className="step-icon"><Icon size={24}/></div><h3>{title}</h3><p>{detail}</p></div>)}</div></section>
-    <section className="shell cta-section"><div className="cta"><div><span className="eyebrow"><Sparkles size={15}/> READY TO STUDY?</span><h2>Make room for your best work.</h2><p>Your next productive session starts here.</p></div><Link href="/resources" className="btn btn-white btn-lg">Find a study room <ArrowRight size={20}/></Link></div></section>
+  return <div className="shell discovery">
+    <section className="cover">
+      <div className="cover-copy">
+        <span className="campus"><MapPin size={16}/> COMSATS University Islamabad</span>
+        <h1>Find your<br/><em>study space.</em></h1>
+        <p>From quiet corners to group rooms, reserve a spot on campus for up to four hours.</p>
+      </div>
+      <form action="/resources" className="finder">
+        <label><Search size={22}/><input type="search" name="q" aria-label="Search rooms" placeholder="Room, location or facility"/></label>
+        <button className="btn btn-primary">Find rooms <ArrowRight size={18}/></button>
+      </form>
+    </section>
+    <section className="browse">
+      <div className="section-bar"><h2>Explore rooms</h2><Link href="/resources">View all rooms <ArrowUpRight size={18}/></Link></div>
+      <FeaturedRooms/>
+    </section>
+    <section className="guide" id="guide">
+      <h2>Booking essentials</h2>
+      {[
+        ["How do I reserve a room?", "Open a room, select Book this room and sign in with your student account. Choose your date and times, then submit the request."],
+        ["When is my booking confirmed?", "Look for Approved in My bookings. Pending requests hold the slot while staff review them."],
+        ["Can I book back-to-back sessions?", "Yes. If one reservation ends at 11 am, another can start at 11 am. Overlapping reservations are blocked."],
+      ].map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+    </section>
   </div>;
 }

@@ -12,6 +12,6 @@ test("student signs in, books a room and sees it in the dashboard", async ({page
  await page.getByLabel("Start time").fill("10:00");
  await page.getByLabel("End time").fill("11:00");
  await page.getByRole("button",{name:"Create booking"}).click();
- await expect(page.getByText("Booking created. You can track its status below.")).toBeVisible();
+ await expect(page.getByText("Booking created. Check My bookings for approval.")).toBeVisible();
  await expect(page.locator(".booking-item").filter({hasText:"SR-101"}).first()).toBeVisible();
 });
